@@ -1,0 +1,6 @@
+{
+  "name": "AI People Counter",
+  "description": "Production-ready AI CCTV & Video People Counter with real-time person detection, direction tracking, vertical/horizontal counting lines, live occupancy, and camera feed management.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,30 @@
+services:
+  # Primary Web Application (Express + Vite React Frontend with SQLite Database)
+  - type: web
+    name: ai-people-counter
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+      - key: JWT_SECRET_KEY
+        generateValue: true
+
+  # Python OpenCV & FastAPI Vision Processing Backend (Optional Standalone Service)
+  - type: web
+    name: ai-people-counter-python-api
+    runtime: python
+    plan: free
+    region: oregon
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.10.12
+      - key: JWT_SECRET_KEY
+        generateValue: true
